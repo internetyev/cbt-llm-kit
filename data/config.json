@@ -23,9 +23,9 @@
     },
 
     "obsidian": {
-      "vault_path": "/Users/andriy/Library/CloudStorage/Dropbox/DropsyncFiles/Obsidian Vault",
+      "vault_path": "~/Library/CloudStorage/Dropbox/DropsyncFiles/Obsidian Vault",
       "records_subfolder": "CBT/records",
-      "_help": "vault_path is an absolute local filesystem path to the Obsidian vault. Records go into <vault_path>/<records_subfolder>."
+      "_help": "Local filesystem path to the Obsidian vault. '~' (or $HOME) expands to the current user's home, so the same config works on MB1 (/Users/andrei) and MB2 (/Users/andriy). Records go into <vault_path>/<records_subfolder>."
     },
 
     "dropbox": {

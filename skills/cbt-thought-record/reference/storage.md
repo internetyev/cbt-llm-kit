@@ -21,6 +21,11 @@ when saving. Do not invent paths; use exactly what the config says.
 The Obsidian vault lives inside the Dropbox **DropsyncFiles** folder, so in
 `dropbox` mode the records folder is e.g. `/DropsyncFiles/Obsidian Vault/CBT/records`.
 
+**Cross-machine paths:** the `dropbox` `vault_path` is Dropbox-relative and identical
+on every machine. The local `obsidian` `vault_path` may start with `~` (or `$HOME`) —
+expand it to the current user's home directory before use, so the same config works on
+MB1 (`/Users/andrei/...`) and MB2 (`/Users/andriy/...`). Never assume a literal username.
+
 In `dropbox` mode use the Dropbox connector for everything — this is what makes
 the kit work online (claude.ai, Android) and on Claude Desktop with no local files:
 - read today's file with `get_file_content`

@@ -1,7 +1,8 @@
 #!/bin/bash
 set -e
 
-REPO="https://github.com/arktnld/cbt-llm-kit.git"
+REPO="https://github.com/internetyev/cbt-llm-kit.git"
+BRANCH="obsidian"
 TMP_DIR=$(mktemp -d)
 
 echo ""
@@ -26,14 +27,15 @@ lang="${lang:-en}"
 # Download to temp
 echo ""
 echo "  Downloading..."
-git clone --quiet "$REPO" "$TMP_DIR"
+git clone --quiet --branch "$BRANCH" "$REPO" "$TMP_DIR"
 
-# Copy data files to current directory
+# Copy data files (schema, questions, cheat-sheet, config.json, storage.md) to current dir
 cp -r "$TMP_DIR/data" .
 mkdir -p records
 
-# Save language preference
-echo "$lang" > data/language
+# Save language preference into config.json (portable, no -i)
+tmpcfg=$(mktemp)
+sed "s/\"language\": \"en\"/\"language\": \"$lang\"/" data/config.json > "$tmpcfg" && mv "$tmpcfg" data/config.json
 
 install_gemini_command() {
   local dir="$1"
@@ -59,6 +61,14 @@ $body
 TOMLEOF
 }
 
+install_claude_skill() {
+  # Portable CBT Skill for Claude Code / Claude Desktop (also uploadable to claude.ai)
+  local skill_dst="$HOME/.claude/skills/cbt-thought-record"
+  mkdir -p "$skill_dst"
+  cp -r "$TMP_DIR/skills/cbt-thought-record/." "$skill_dst/"
+  echo "  Skill installed: $skill_dst"
+}
+
 case $choice in
   1)
     CMD_DIR=".claude/commands/cbt"
@@ -66,6 +76,7 @@ case $choice in
     for cmd in record checkin analyze; do
       cp "$TMP_DIR/commands/$cmd.md" "$CMD_DIR/$cmd.md"
     done
+    install_claude_skill
     ;;
   2)
     CMD_DIR=".gemini/commands"
@@ -97,5 +108,13 @@ echo "    /cbt:record   - Create a new thought record"
 echo "    /cbt:checkin  - Daily reflection"
 echo "    /cbt:analyze  - Analyze patterns over time"
 echo ""
-echo "  Records saved in: records/"
+echo "  Config: data/config.json  (save_format: json | md | both, storage: local | obsidian | dropbox)"
+echo "  Records saved in: records/ (or your Obsidian vault, per config)"
 echo ""
+if [ "$choice" = "1" ]; then
+  echo "  Skill 'cbt-thought-record' installed for Claude."
+  echo "  - Claude Code / Desktop: available automatically (restart the session)."
+  echo "  - claude.ai (web/Android): upload ~/.claude/skills/cbt-thought-record"
+  echo "    via Settings > Capabilities > Skills to use it online."
+  echo ""
+fi

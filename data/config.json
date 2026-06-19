@@ -1,0 +1,37 @@
+{
+  "language": "en",
+
+  "save_format": "json",
+  "_save_format_help": "How each record is written. One of: 'json', 'md', 'both'.",
+  "_save_format_options": {
+    "json": "Structured file per day: records/YYYY-MM-DD.json (original behavior).",
+    "md": "Obsidian-friendly Markdown note per day: <records>/YYYY-MM-DD.md with YAML frontmatter.",
+    "both": "Write the JSON file AND the Markdown note for every record."
+  },
+
+  "storage": {
+    "mode": "local",
+    "_mode_help": "Where records are read/written. One of: 'local', 'obsidian', 'dropbox'.",
+    "_mode_options": {
+      "local": "Save under ./records in the current project (uses local file tools).",
+      "obsidian": "Save into a local Obsidian vault folder on this machine (uses local file tools).",
+      "dropbox": "Read/write the Obsidian vault through the Dropbox MCP connector. Works online (claude.ai, Android) and on Claude Desktop without local file access."
+    },
+
+    "local": {
+      "records_path": "records"
+    },
+
+    "obsidian": {
+      "vault_path": "/Users/andriy/Library/CloudStorage/Dropbox/DropsyncFiles/Obsidian Vault",
+      "records_subfolder": "CBT/records",
+      "_help": "vault_path is an absolute local filesystem path to the Obsidian vault. Records go into <vault_path>/<records_subfolder>."
+    },
+
+    "dropbox": {
+      "vault_path": "/DropsyncFiles/Obsidian Vault",
+      "records_subfolder": "CBT/records",
+      "_help": "vault_path is the Dropbox-relative path used by the Dropbox MCP (list_folder / get_file_content / create_file). The Obsidian vault lives inside the DropsyncFiles folder. Records go into <vault_path>/<records_subfolder>."
+    }
+  }
+}

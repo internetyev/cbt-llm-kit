@@ -27,10 +27,13 @@ Your AI reads the schema, questions, and cheat sheet — then walks you through 
 Run the installer from any project directory where you want the commands available:
 
 ```bash
-curl -sL https://raw.githubusercontent.com/arktnld/cbt-llm-kit/main/install.sh | bash
+curl -sL https://raw.githubusercontent.com/internetyev/cbt-llm-kit/obsidian/install.sh | bash
 ```
 
-The installer will ask which AI you use, then set up `data/`, `records/`, and the slash commands in your current directory.
+The installer will ask which AI you use, then set up `data/` (including `config.json`),
+`records/`, and the slash commands in your current directory. For Claude it also installs
+the portable **`cbt-thought-record` Skill** to `~/.claude/skills/` (see
+[Skill](#skill-online--desktop)).
 
 ### 2. Create a thought record
 
@@ -128,17 +131,50 @@ The schema includes all 13 Beck/Burns cognitive distortions:
 | 12 | Should statements | "I should be stronger" |
 | 13 | Disqualifying the positive | "I passed, but it was luck" |
 
+## Storage: JSON, Markdown & Obsidian
+
+Where and how records are saved is controlled by **`data/config.json`**:
+
+- **`save_format`** — `json` (per-day `records/YYYY-MM-DD.json`, the original), `md`
+  (an Obsidian-friendly Markdown note per day with YAML frontmatter), or `both`.
+- **`storage.mode`** — `local` (this project's `records/`), `obsidian` (a local
+  Obsidian vault folder), or `dropbox` (read/write the Obsidian vault through the
+  **Dropbox MCP** connector).
+
+The `dropbox` mode points at the Obsidian vault inside the Dropbox **DropsyncFiles**
+folder (`/DropsyncFiles/Obsidian Vault`, records under `CBT/records`). Because it uses
+the Dropbox connector instead of local files, the kit works **online (claude.ai /
+Android)** and on **Claude Desktop** with no local file access. See
+[`data/storage.md`](data/storage.md) for the exact rules and the Markdown template.
+
+## Skill (online & desktop)
+
+The `skills/cbt-thought-record/` folder is a self-contained Claude **Skill** that runs
+the same record / check-in / analyze flow and auto-triggers when you mention CBT, a
+thought record, mood journaling, etc.
+
+- **Claude Code / Claude Desktop** — installed automatically by the installer to
+  `~/.claude/skills/cbt-thought-record` (restart your session to load it).
+- **claude.ai (web / Android)** — upload that folder via **Settings → Capabilities →
+  Skills**. With the Dropbox connector enabled it reads/writes your Obsidian vault, so
+  you can do a thought record from your phone and have it land in Obsidian.
+
 ## Data Files
 
 | File | Description |
 |------|-------------|
+| `data/config.json` | Language, `save_format` (json/md/both), and `storage` (local/obsidian/dropbox + vault paths) |
+| `data/storage.md` | How records are saved/located + the Obsidian Markdown note template |
 | `data/schema.json` | Record structure with all valid field values — 13 distortions, 19 emotions, 14 physical sensations, 3 core belief categories |
 | `data/questions.json` | 12-step record flow + 3-step daily check-in |
 | `data/cheat-sheet.md` | Complete CBT reference — cognitive model, distortions table, questioning techniques, exposure hierarchy |
 
 ## Privacy
 
-All records are stored locally in `records/`. No data is sent to external services.
+Records are stored wherever `data/config.json` points — by default locally in
+`records/`. In `obsidian`/`dropbox` modes they live in your own Obsidian vault (synced
+through your own Dropbox). No data is sent to any third-party service beyond the storage
+you configure.
 
 ## Acknowledgments
 
